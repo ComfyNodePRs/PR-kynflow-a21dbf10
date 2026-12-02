@@ -10,4 +10,4 @@ Repository = "https://github.com/xingchen-mu/kynflow"
 
 [tool.comfy]
 DisplayName = "Kynflow"
-# Set PublisherId to the owner's registered Comfy Registry publisher before publishing.
+PublisherId = "wait"
