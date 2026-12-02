@@ -9,7 +9,7 @@ export const config = {
   port: Number(process.env.PORT ?? 8787),
   /** 127.0.0.1 keeps the app private to this machine; 0.0.0.0 shares it on the LAN. */
   host: process.env.HOST ?? '127.0.0.1',
-  comfyUrl: process.env.COMFY_URL ?? 'http://127.0.0.1:8188',
+  comfyUrl: process.env.KYNFLOW_HOST_COMFY_URL ?? process.env.COMFY_URL ?? 'http://127.0.0.1:8188',
   dataDir: resolve(process.env.DATA_DIR ?? 'data'),
   /** Extra host names the app may be reached by (e.g. behind a reverse proxy); localhost and IPs always work. */
   allowedHosts: (process.env.ALLOWED_HOSTS ?? '')

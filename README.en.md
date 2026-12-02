@@ -31,6 +31,18 @@ AI can drive it too. The **canvas assistant** in the top right reads the board, 
 
 ## Quick start
 
+### Install with ComfyUI-Manager
+
+1. Install Node.js 22.19 or later with npm on the machine running ComfyUI.
+2. In a Manager that supports **Install via Git URL**, enter the Git URL containing the plugin version. The project repository is `https://github.com/xingchen-mu/kynflow.git`. Manager runs `install.py` to install dependencies and build the canvas.
+3. Restart ComfyUI and open it in a local browser. Choose **View → Kynflow** in the main menu. Opening the canvas starts its service and connects to the current ComfyUI instance. Use **← ComfyUI** to return to the graph and reopen the canvas to resume editing.
+
+Use Manager's installed list to update, disable, enable or uninstall the plugin. Restart ComfyUI after applying changes. Boards and assets stay in `kynflow-data/` next to the ComfyUI user directory across uninstall and reinstall. The service listens on `127.0.0.1:8788`. Set `KYNFLOW_PLUGIN_PORT` before starting ComfyUI to use another port. If Manager cannot find Node.js, set `KYNFLOW_NODE` to the executable's absolute path.
+
+To try unpublished changes, place a separate Git checkout containing them in `ComfyUI/custom_nodes/kynflow`, run `python install.py` there and restart ComfyUI. To list the plugin by name in the public catalog, the maintainer must set their registered `PublisherId` and publish a release. [Comfy Registry publishing guide](https://docs.comfy.org/registry/publishing)
+
+### Run standalone
+
 Requires Node.js 22.19+, a reachable ComfyUI and a desktop browser; cutting a final video also needs [ffmpeg](https://ffmpeg.org/).
 
 ```bash

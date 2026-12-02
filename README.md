@@ -31,6 +31,18 @@ ComfyUI 很强，但节点图不适合"边看边改"。Kynflow 把生图、改�
 
 ## 快速开始
 
+### 作为 ComfyUI-Manager 插件
+
+1. 在运行 ComfyUI 的电脑上安装带 npm 的 Node.js 22.19 或更高版本。
+2. 在支持 **Install via Git URL** 的 Manager 中，填入包含插件版本的 Git 仓库地址。本项目的仓库地址为 `https://github.com/xingchen-mu/kynflow.git`。Manager 会运行 `install.py` 安装依赖并构建画布。
+3. 重启 ComfyUI，用本机浏览器打开 ComfyUI，在主菜单选择 **视图 → Kynflow**。首次打开会启动画布服务并连接当前 ComfyUI。点 **← ComfyUI** 返回节点图，再打开即可继续编辑。
+
+在 Manager 的已安装列表中可以更新、禁用、启用或卸载插件，操作后重启 ComfyUI。画布和资产保存在 ComfyUI 用户目录旁的 `kynflow-data/`，卸载插件后也会保留。服务默认监听 `127.0.0.1:8788`，端口冲突时可在启动 ComfyUI 前设置 `KYNFLOW_PLUGIN_PORT`。若安装日志提示找不到 Node.js，可将 `KYNFLOW_NODE` 设为可执行文件的绝对路径。
+
+调试尚未推送的版本时，可将包含这些改动的独立 Git 工作副本放到 `ComfyUI/custom_nodes/kynflow`，在该副本中运行 `python install.py`，然后重启 ComfyUI。公共目录的名称搜索需要由维护者填写已注册的 `PublisherId` 并发布插件版本。[Comfy Registry 发布说明](https://docs.comfy.org/registry/publishing)
+
+### 独立运行
+
 需要 Node.js 22.19+、一个可访问的 ComfyUI、桌面浏览器；剪辑成片还需要 [ffmpeg](https://ffmpeg.org/)。
 
 ```bash

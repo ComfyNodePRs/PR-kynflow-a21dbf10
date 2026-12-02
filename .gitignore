@@ -10,6 +10,7 @@ scratch-out
 .env
 *.tmp
 .DS_Store
+__pycache__/
 .vscode/
 
 # Local runtime outputs and working artifacts
