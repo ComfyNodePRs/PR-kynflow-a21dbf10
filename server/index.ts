@@ -1,4 +1,5 @@
 import { serve } from '@hono/node-server';
+import { writeFileSync } from 'node:fs';
 import { config } from './config.ts';
 import { createApp } from './app.ts';
 import { DataDirInUse, lockDataDir, watchParent } from './lock.ts';
@@ -31,6 +32,7 @@ comfy.connect(
 );
 
 serve({ fetch: app.fetch, port: config.port, hostname: config.host }, (info) => {
+  if (process.env.KYNFLOW_READY_FILE) writeFileSync(process.env.KYNFLOW_READY_FILE, String(info.port));
   console.log(`kynflow server on http://${config.host}:${info.port}  (ComfyUI: ${comfy.baseUrl})`);
 });
 
@@ -46,4 +48,4 @@ for (const sig of ['SIGINT', 'SIGTERM'] as const) process.on(sig, () => shutdown
 
 // Started by the desktop app: stop with it, even when it could not stop us (crash, force quit).
 const parent = Number(process.env.KYNFLOW_PARENT_PID);
-if (parent > 0) watchParent(parent, () => shutdown('the desktop app is gone'));
+if (parent > 0) watchParent(parent, () => shutdown('the parent process is gone'));

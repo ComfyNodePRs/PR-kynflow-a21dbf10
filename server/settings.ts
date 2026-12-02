@@ -196,7 +196,11 @@ export class SettingsStore {
   }
 
   private async persist() {
-    const saved = { ...this.value, ...(this.agentApiKey ? { agentApiKey: this.agentApiKey } : {}), ...(this.hfToken ? { hfToken: this.hfToken } : {}) };
+    const saved: Partial<Settings> & { agentApiKey?: string; hfToken?: string } = {
+      ...this.value, ...(this.agentApiKey ? { agentApiKey: this.agentApiKey } : {}), ...(this.hfToken ? { hfToken: this.hfToken } : {}),
+    };
+    // Follow the host's current port after a restart, unless the user chose another executor.
+    if (saved.comfyUrl === process.env.KYNFLOW_HOST_COMFY_URL) delete saved.comfyUrl;
     await writeFile(`${this.file}.tmp`, JSON.stringify(saved, null, 1));
     await rename(`${this.file}.tmp`, this.file);
   }
